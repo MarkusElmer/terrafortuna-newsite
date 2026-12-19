@@ -102,8 +102,8 @@ def local_dt(m: dict) -> datetime:
 def fmt_date(m: dict, lang: str) -> str:
     d = local_dt(m)
     if lang == "de":
-        return f"{d.day}. {MONTHS['de'][d.month - 1]} {d.year}, {d:%H:%M}"
-    return f"{d.day} {MONTHS['it'][d.month - 1]} {d.year}, {d:%H:%M}"
+        return f"{d.day}. {MONTHS['de'][d.month - 1]} {d.year}"
+    return f"{d.day} {MONTHS['it'][d.month - 1]} {d.year}"
 
 
 def month_key(m: dict) -> str:
@@ -511,8 +511,8 @@ def main():
     if not PASSWORD or len(SECRET) < 32:
         sys.exit("MOMENTE_PASSWORD und MOMENTE_SECRET (mind. 32 Zeichen) setzen")
     (DATA / "m").mkdir(parents=True, exist_ok=True)
-    if not (DATA / "index.json").exists():
-        save_index([])
+    # Fragmente bei jedem Start neu erzeugen (Darstellung kann sich mit einem Release ändern)
+    save_index(load_index())
     if "--static" in sys.argv:
         Handler.static_root = Path(sys.argv[sys.argv.index("--static") + 1]).resolve()
     srv = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)

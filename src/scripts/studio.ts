@@ -138,9 +138,18 @@ async function flush() {
 
 // ── Datum ──────────────────────────────────────────────────────────────────────
 const pad = (n: number) => String(n).padStart(2, '0');
-/** Date -> Wert für <input type="datetime-local"> (Ortszeit des Telefons) */
+/** Date -> Wert für <input type="date"> (Ortsdatum des Telefons) */
 function toLocalInput(d: Date): string {
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+/** Gewähltes Datum -> Zeitpunkt: heute = jetzt (Reihenfolge am selben Tag bleibt), sonst 12:00 Ortszeit.
+ *  `keep`: bisheriger Zeitpunkt, falls das Datum gleich geblieben ist */
+function fromLocalInput(v: string, keep?: Date): Date {
+  if (keep && toLocalInput(keep) === v) return keep;
+  if (v === toLocalInput(new Date())) return new Date();
+  const [y, m, d] = v.split('-').map(Number);
+  return new Date(y, m - 1, d, 12, 0, 0);
 }
 
 // ── Oberfläche ─────────────────────────────────────────────────────────────────
@@ -216,7 +225,7 @@ compose.addEventListener('submit', async (e) => {
     return;
   }
   // Datum nicht angefasst: der Moment bekommt die Zeit des Sendens
-  const when = dateTouched && dateInput.value ? new Date(dateInput.value) : new Date();
+  const when = dateTouched && dateInput.value ? fromLocalInput(dateInput.value) : new Date();
   sendBtn.disabled = true;
   try {
     const item: OutItem = { id: newId(), t: when.toISOString(), text: msg, imgs: [] };
@@ -348,7 +357,7 @@ async function renderMine() {
     });
     body.querySelector('[data-a=edit]')!.addEventListener('click', () => {
       const ta = Object.assign(document.createElement('textarea'), { rows: 3, value: m.text ?? '' });
-      const dt = Object.assign(document.createElement('input'), { type: 'datetime-local', value: toLocalInput(new Date(m.t)) });
+      const dt = Object.assign(document.createElement('input'), { type: 'date', value: toLocalInput(new Date(m.t)) });
       const save = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Speichern' });
       const cancel = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Abbrechen' });
       p.replaceWith(ta);
@@ -360,7 +369,7 @@ async function renderMine() {
         const r = await fetch(`${API}/${m.id}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text: ta.value, t: new Date(dt.value).toISOString() }),
+          body: JSON.stringify({ text: ta.value, t: (dt.value ? fromLocalInput(dt.value, new Date(m.t)) : new Date(m.t)).toISOString() }),
         });
         if (r.status === 401) return showLogin();
         renderMine();

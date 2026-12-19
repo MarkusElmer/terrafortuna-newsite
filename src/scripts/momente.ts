@@ -24,10 +24,10 @@ const esc = (s: string) =>
 
 function parts(m: Moment) {
   const f = new Intl.DateTimeFormat('en-GB', {
-    timeZone: TZ, year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+    timeZone: TZ, year: 'numeric', month: 'numeric', day: 'numeric', 
   }).formatToParts(new Date(m.t));
   const g = (t: string) => f.find((p) => p.type === t)!.value;
-  return { y: Number(g('year')), mo: Number(g('month')), d: Number(g('day')), hm: `${g('hour')}:${g('minute')}` };
+  return { y: Number(g('year')), mo: Number(g('month')), d: Number(g('day')) };
 }
 
 export function monthKey(m: Moment): string {
@@ -41,10 +41,10 @@ export function monthLabel(key: string, lang: Lang): string {
   return `${n[0].toUpperCase()}${n.slice(1)} ${y}`;
 }
 
-export function fmtDate(m: Moment, lang: Lang, withTime = true): string {
+export function fmtDate(m: Moment, lang: Lang): string {
   const p = parts(m);
   const date = lang === 'de' ? `${p.d}. ${MONTHS.de[p.mo - 1]} ${p.y}` : `${p.d} ${MONTHS.it[p.mo - 1]} ${p.y}`;
-  return withTime ? `${date}, ${p.hm}` : date;
+  return date;
 }
 
 const imgBase = (m: Moment, k: number) => `${DATA}/m/${m.id}/${k}`;
@@ -103,7 +103,7 @@ export function renderTile(m: Moment, lang: Lang): string {
     inner = `<img src="${thumbUrl(m)}" srcset="${srcset(m)}" sizes="auto, (min-width: 1024px) 25vw, 50vw" alt="${altText(m, 0, 1)}" loading="lazy" decoding="async"${ph}>`;
     if (m.imgs.length > 1) inner += `<span class="moment-tile-count">+${m.imgs.length - 1}</span>`;
   }
-  return `<a class="moment-tile" href="${lang === 'it' ? '/it' : ''}/momente#m-${m.id}">${inner}<span class="moment-tile-text">${esc(m.text ?? '')}</span><time datetime="${esc(m.t)}">${esc(fmtDate(m, lang, false))}</time></a>`;
+  return `<a class="moment-tile" href="${lang === 'it' ? '/it' : ''}/momente#m-${m.id}">${inner}<span class="moment-tile-text">${esc(m.text ?? '')}</span><time datetime="${esc(m.t)}">${esc(fmtDate(m, lang))}</time></a>`;
 }
 
 /** Höhe von fixem Header + klebendem Monats-Label, darunter beginnt der freie Bereich */
@@ -211,7 +211,7 @@ function initScrubber(items: Moment[], lang: Lang, renderUpTo: (n: number) => vo
     const k = monthKey(m);
     if (months[months.length - 1]?.key !== k) months.push({ key: k, first: i });
   });
-  if (months.length < 2) return;
+  if (!months.length) return;
 
   const N = items.length;
   const track = nav.querySelector<HTMLElement>('.scrubber-track')!;

@@ -40,7 +40,7 @@ import '../../styles/global.css';
         </label>
         <textarea id="text" rows="4" maxlength="4000" placeholder="Was gibt's Neues? (optional)"></textarea>
         <label class="studio-date">Datum
-          <input id="date" type="datetime-local" required />
+          <input id="date" type="date" required />
         </label>
         <button id="send" class="studio-btn" type="submit">Senden</button>
         <p id="send-msg" class="studio-msg" role="status"></p>
@@ -88,7 +88,7 @@ import '../../styles/global.css';
   .studio-photos button { position: absolute; top: .25rem; right: .25rem; width: 1.9rem; height: 1.9rem; border-radius: 9999px; background: rgb(0 0 0 / .6); color: #fff; font-size: 1.1rem; line-height: 1; }
   .studio-photos:not(:empty) + .studio-pick { min-height: 3.5rem; }
   .studio-date { display: grid; gap: .3rem; font-size: .9rem; color: var(--muted-foreground); }
-  .studio-date input, .studio-list input[type=datetime-local] { width: 100%; padding: .6rem .75rem; border-radius: .5rem; border: 1px solid var(--border); background: #fff; font-size: 1rem; color: var(--foreground); }
+  .studio-date input, .studio-list input[type=date] { width: 100%; padding: .6rem .75rem; border-radius: .5rem; border: 1px solid var(--border); background: #fff; font-size: 1rem; color: var(--foreground); }
   .studio-pick { display: grid; place-items: center; min-height: 12rem; border: 2px dashed color-mix(in srgb, var(--primary) 50%, transparent); border-radius: .6rem; background: color-mix(in srgb, #fff 60%, transparent); cursor: pointer; overflow: hidden; }
   .studio-pick span { font-size: 1.3rem; color: var(--primary); }
   .studio-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
