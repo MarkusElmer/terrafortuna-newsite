@@ -2,8 +2,8 @@ import Link from "next/link"
 import { useLanguage } from "@/contexts/LanguageContext"
 
 const translations = {
-  de: { title: "Momente", description: "Kleine Augenblicke aus unserem Alltag im Centovalli – direkt vom Hof geteilt.", all: "Alle Momente →" },
-  it: { title: "Momenti", description: "Piccoli attimi della nostra vita quotidiana nelle Centovalli – condivisi direttamente dalla fattoria.", all: "Tutti i momenti →" },
+  de: { title: "Momente", description: "Augenblicke aus unserem Alltag im Centovalli", all: "Alle Momente →" },
+  it: { title: "Momenti", description: "Attimi della nostra vita quotidiana nelle Centovalli", all: "Tutti i momenti →" },
 }
 
 /** Die neuesten Momente; nginx setzt das Fragment per SSI ein (ohne Momente bleibt die Sektion verborgen) */

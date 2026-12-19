@@ -121,6 +121,22 @@ function scrollToMoment(el: HTMLElement, center: boolean) {
   scrollTo({ top: r.top + scrollY - cover - pad, behavior: 'instant' as ScrollBehavior });
 }
 
+/** Markiert das Monats-Label, das gerade oben klebt (für die deckende Fläche im CSS) */
+function watchStuckMonths(feed: HTMLElement) {
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const top = parseFloat(getComputedStyle(document.documentElement).fontSize) * 5 + 1;
+    for (const el of feed.querySelectorAll<HTMLElement>('.moment-month')) {
+      el.classList.toggle('is-stuck', el.getBoundingClientRect().top <= top);
+    }
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  update();
+}
+
 export async function loadIndex(): Promise<Moment[]> {
   const r = await fetch(`${DATA}/index.json`, { cache: 'no-cache' });
   if (!r.ok) return [];
@@ -177,6 +193,7 @@ export async function initFeed(feed: HTMLElement) {
 
   renderUpTo(PAGE);
   more.hidden = rendered >= items.length;
+  watchStuckMonths(feed);
 
   // Endlos-Scroll: kurz bevor das Ende sichtbar wird, die nächsten 20 anhängen
   const io = new IntersectionObserver((entries) => {
