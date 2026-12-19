@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+# Generierte Bildvarianten (aus ../bilder, siehe scripts/images.mjs)
+public/_img/
+src/generated/
+.cache/
+__pycache__/

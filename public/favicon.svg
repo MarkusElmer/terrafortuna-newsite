@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" fill="#ffffff" rx="4"/>
+  <g transform="translate(16, 16)">
+    <!-- Stem -->
+    <path d="M 0,-8 L 0,8" stroke="#16a34a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    
+    <!-- Left leaf -->
+    <path d="M 0,-2 Q -5,-4 -6,-1 Q -5,0 0,0" fill="#16a34a"/>
+    
+    <!-- Right leaf -->
+    <path d="M 0,2 Q 5,0 6,3 Q 5,4 0,4" fill="#16a34a"/>
+    
+    <!-- Top leaf -->
+    <path d="M 0,-8 Q -3,-10 -2,-6 Q 0,-5 2,-6 Q 3,-10 0,-8" fill="#22c55e"/>
+  </g>
+</svg>

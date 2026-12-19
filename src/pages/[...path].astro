@@ -1,0 +1,36 @@
+---
+import type { ComponentType } from 'react';
+import Layout from '../layouts/Layout.astro';
+import { renderPage, extractMeta, type Lang } from '../lib/render';
+
+type PageModule = { default: ComponentType; metadata?: { title?: string; description?: string } };
+
+export function getStaticPaths() {
+  const modules = import.meta.glob<PageModule>('../legacy/app/**/page.tsx', { eager: true });
+  return Object.entries(modules).flatMap(([file, mod]) => {
+    const route = file.replace('../legacy/app', '').replace(/\/page\.tsx$/, '') || '/';
+    return (['de', 'it'] as Lang[]).map((lang) => {
+      const path = lang === 'de' ? (route === '/' ? undefined : route.slice(1)) : `it${route === '/' ? '' : route}`;
+      return { params: { path }, props: { mod, lang, route } };
+    });
+  });
+}
+
+const { mod, lang, route } = Astro.props as { mod: PageModule; lang: Lang; route: string };
+const body = renderPage(mod.default, lang, route);
+const meta = extractMeta(body);
+const isHome = route === '/';
+const title = mod.metadata?.title
+  ?? (isHome
+    ? (lang === 'de' ? 'Terra Fortuna | Permakultur im Centovalli' : 'Terra Fortuna | Permacultura nelle Centovalli')
+    : `${meta.h1 ?? 'Terra Fortuna'} | Terra Fortuna`);
+const description = mod.metadata?.description
+  ?? (isHome
+    ? (lang === 'de'
+        ? 'Entdecken Sie Terra Fortuna, einen nachhaltigen Permakultur-Hof in der wunderschönen Region Tessin, Schweiz.'
+        : "Scoprite Terra Fortuna, una fattoria di permacultura sostenibile nella splendida regione del Ticino, Svizzera.")
+    : meta.description);
+---
+<Layout lang={lang} route={route} title={title} description={description}>
+  <Fragment set:html={body} />
+</Layout>

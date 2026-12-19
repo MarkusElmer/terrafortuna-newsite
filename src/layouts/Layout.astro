@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  lang: 'de' | 'it';
+  /** Pfad ohne Sprachpräfix, z.B. "/about" */
+  route: string;
+  title: string;
+  description?: string;
+}
+const { lang, route, title, description } = Astro.props;
+const site = Astro.site?.origin ?? 'https://terrafortuna.ch';
+const deUrl = `${site}${route}`;
+const itUrl = `${site}/it${route === '/' ? '/' : route}`;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={lang === 'de' ? deUrl : itUrl} />
+    <link rel="alternate" hreflang="de" href={deUrl} />
+    <link rel="alternate" hreflang="it" href={itUrl} />
+    <link rel="alternate" hreflang="x-default" href={deUrl} />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:locale" content={lang === 'de' ? 'de_CH' : 'it_CH'} />
+    <meta name="theme-color" content="#e9e6e0" />
+    <slot name="head" />
+  </head>
+  <body class="font-abeezee">
+    <slot />
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

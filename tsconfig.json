@@ -1,0 +1,17 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist"],
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/legacy/*"],
+      "next/link": ["src/shims/next-link.tsx"],
+      "next/image": ["src/shims/next-image.tsx"],
+      "next/navigation": ["src/shims/next-navigation.ts"],
+      "next": ["src/shims/next.ts"]
+    }
+  }
+}

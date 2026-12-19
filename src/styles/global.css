@@ -1,0 +1,333 @@
+@import "tailwindcss";
+@import "@fontsource/abeezee/400.css";
+@import "@fontsource/abeezee/400-italic.css";
+@import "@fontsource/amatic-sc/400.css";
+@import "@fontsource/amatic-sc/700.css";
+
+:root {
+  /* Schriften lokal ausgeliefert (früher next/font) */
+  --font-abeezee: "ABeeZee", ui-sans-serif, system-ui, sans-serif;
+  --font-amatic: "Amatic SC", cursive;
+
+  /* Wrapping channel values in hsl() for Tailwind v4 */
+  --background: hsl(40 15% 92%);
+  --foreground: hsl(20 14% 20%);
+
+  --card: hsl(40 15% 92%);
+  --card-foreground: hsl(20 14% 20%);
+
+  --popover: hsl(40 15% 92%);
+  --popover-foreground: hsl(20 14% 20%);
+
+  --primary: hsl(142 30% 40%);
+  --primary-foreground: hsl(355 100% 100%);
+
+  --secondary: hsl(40 15% 85%);
+  --secondary-foreground: hsl(20 14% 20%);
+
+  --muted: hsl(40 10% 88%);
+  --muted-foreground: hsl(20 14% 40%);
+
+  --accent: hsl(142 30% 40%);
+  --accent-foreground: hsl(355 100% 100%);
+
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(355 100% 100%);
+
+  --border: hsl(40 15% 85%);
+  --input: hsl(40 15% 85%);
+  --ring: hsl(142 30% 40%);
+
+  --radius: 0.5rem;
+
+  --sage-green: hsl(65 12% 85%);
+}
+
+.dark {
+  --background: hsl(20 14% 15%);
+  --foreground: hsl(40 15% 92%);
+
+  --card: hsl(20 14% 15%);
+  --card-foreground: hsl(40 15% 92%);
+
+  --popover: hsl(20 14% 15%);
+  --popover-foreground: hsl(40 15% 92%);
+
+  --primary: hsl(142 30% 40%);
+  --primary-foreground: hsl(355 100% 100%);
+
+  --secondary: hsl(20 14% 20%);
+  --secondary-foreground: hsl(40 15% 92%);
+
+  --muted: hsl(20 14% 20%);
+  --muted-foreground: hsl(40 15% 70%);
+
+  --accent: hsl(142 30% 40%);
+  --accent-foreground: hsl(355 100% 100%);
+
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(355 100% 100%);
+
+  --border: hsl(20 14% 20%);
+  --input: hsl(20 14% 20%);
+  --ring: hsl(142 30% 40%);
+
+  --sage-green: hsl(65 12% 25%);
+}
+
+@theme {
+  /* Tailwind v4 @theme section for design tokens */
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --font-family-abeezee: var(--font-abeezee);
+  --font-family-amatic: var(--font-amatic);
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-amatic);
+  font-weight: bold;
+  color: #000000;
+  /* Überschriften immer schwarz */
+}
+
+/* Adding global font sizes for headings */
+h1 {
+  font-size: 4.5rem;
+  /* increased from 3.75rem to 4.5rem for larger h1 */
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 3.5rem;
+  /* increased from 3rem to 3.5rem for larger h2 */
+  line-height: 1.3;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 1.875rem;
+  /* text-3xl equivalent */
+  line-height: 1.4;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+h4 {
+  font-size: 1.5rem;
+  /* text-2xl equivalent */
+  line-height: 1.4;
+}
+
+p,
+span,
+button,
+input,
+textarea,
+li,
+label {
+  font-family: var(--font-abeezee);
+}
+
+/* Fließtext in Braunton */
+p,
+li {
+  color: hsl(20 14% 40%);
+  /* muted-foreground Braunton */
+}
+
+/* Links in Grünton - nur für Hauptinhalt, nicht für Header */
+main a,
+article a,
+section a:not(header a),
+.content a {
+  font-family: var(--font-abeezee);
+  color: hsl(142 30% 40%);
+  /* primary Grünton */
+  text-decoration: none;
+}
+
+main a:hover,
+article a:hover,
+section a:not(header a):hover,
+.content a:hover {
+  text-decoration: underline;
+}
+
+.font-amatic {
+  font-family: var(--font-amatic);
+}
+
+.font-abeezee {
+  font-family: var(--font-abeezee);
+}
+
+.hero-pattern {
+  background-color: var(--background);
+}
+
+.section-alternate {
+  background-color: var(--sage-green);
+}
+/* ── Ergänzungen neue Seite ─────────────────────────────── */
+
+/* Bilder: Platzhalter-Hintergrund nicht kacheln */
+picture img { background-repeat: no-repeat; }
+
+/* Lightbox */
+.lightbox {
+  position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--background) 92%, transparent);
+  backdrop-filter: blur(8px); padding: 5rem 1rem 1rem; opacity: 0; transition: opacity .2s;
+}
+.lightbox[data-open] { opacity: 1; }
+.lightbox img { max-width: 95vw; max-height: 90vh; width: auto; height: auto; object-fit: contain; filter: drop-shadow(0 25px 25px rgb(0 0 0 / .15)); cursor: zoom-out; }
+.lightbox.deep { overflow: auto; align-items: flex-start; justify-content: flex-start; padding: 0; }
+.lightbox.deep img { max-width: none; max-height: none; cursor: zoom-out; }
+.lightbox-close { position: fixed; right: 1rem; top: 1rem; border-radius: 9999px; background: rgb(0 0 0 / .5); color: #fff; padding: .5rem; }
+.lightbox-close:hover { background: rgb(0 0 0 / .7); }
+
+/* ── Momente ─────────────────────────────────────────────── */
+.momente-feed { max-width: 38rem; margin: 0 auto; padding: 0 .75rem; }
+.moment-month {
+  position: sticky; top: 5rem; z-index: 20; margin: 2.5rem -1rem 1.25rem; padding: .25rem 1rem;
+  font-size: 2.75rem; background: var(--background);
+}
+.moment-body time { font-family: var(--font-amatic); font-weight: 700; font-size: 1.45rem; color: var(--muted-foreground); }
+.moment-text { margin-top: .2rem; white-space: pre-line; overflow-wrap: anywhere; font-size: 1.05rem; color: var(--foreground); }
+.moment-img { position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in; background: var(--muted); overflow: hidden; }
+.moment-img img { display: block; width: 100%; height: auto; transition: transform .6s ease; }
+.moment-imgs { display: grid; gap: .35rem; }
+
+/* Hingeworfene Polaroids, Bilder als Collage, Text darunter.
+   Beim Darüberfahren richtet sich das Polaroid gerade und hebt sich an. */
+.momente-feed .moment {
+  --r: -1.6deg; --x: -.6rem;
+  position: relative; display: flex; flex-direction: column; margin: 0 0 3rem; padding: .85rem .85rem 1.1rem; background: #fffdf8;
+  border-radius: 3px; transform: translateX(var(--x)) rotate(var(--r));
+  box-shadow: 0 1px 2px rgb(60 40 20 / .12), 0 10px 24px -8px rgb(60 40 20 / .28);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1.2), box-shadow .35s;
+}
+.momente-feed .moment:nth-of-type(4n+2) { --r: 1.3deg; --x: .7rem; }
+.momente-feed .moment:nth-of-type(4n+3) { --r: -.7deg; --x: .25rem; }
+.momente-feed .moment:nth-of-type(4n) { --r: 2deg; --x: -.35rem; }
+.momente-feed .moment:hover, .momente-feed .moment:focus-within {
+  z-index: 10; transform: translateX(0) rotate(0) scale(1.025);
+  box-shadow: 0 2px 4px rgb(60 40 20 / .12), 0 22px 40px -12px rgb(60 40 20 / .38);
+}
+.momente-feed .moment:nth-of-type(3n+1)::before {
+  content: ""; position: absolute; z-index: 2; top: -.7rem; left: 50%; width: 6.5rem; height: 1.6rem;
+  transform: translateX(-50%) rotate(-3deg); background: rgb(234 222 190 / .78);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .08); clip-path: polygon(3% 0, 97% 4%, 100% 96%, 0 100%);
+}
+.momente-feed .moment:nth-of-type(6n+4)::before { transform: translateX(-50%) rotate(4deg); left: 30%; }
+.momente-feed .moment-imgs { order: -1; }
+.momente-feed .moment-body { padding: .7rem .2rem 0; }
+.momente-feed .moment:hover .moment-img img { transform: scale(1.03); }
+/* Collage: 2 nebeneinander, 3 = eins gross + zwei klein, ab 4 ein 2×2-Raster mit "+N" */
+.momente-feed .moment-imgs:not([data-n="1"]) { grid-template-columns: 1fr 1fr; }
+.momente-feed .moment-imgs:not([data-n="1"]) .moment-img { aspect-ratio: 1; }
+.momente-feed .moment-imgs:not([data-n="1"]) .moment-img img { height: 100%; object-fit: cover; }
+.momente-feed .moment-imgs[data-n="2"] .moment-img { aspect-ratio: 4 / 5; }
+.momente-feed .moment-imgs[data-n="3"] .moment-img:first-child { grid-row: span 2; aspect-ratio: auto; }
+.momente-feed .moment-imgs[data-n="5"] .moment-img:nth-child(n+5) { display: none; }
+.momente-feed .moment-img[data-more]::after {
+  content: attr(data-more); position: absolute; inset: 0; display: grid; place-items: center;
+  background: rgb(0 0 0 / .45); color: #fff; font-family: var(--font-amatic); font-weight: 700; font-size: 3rem;
+}
+.momente-feed .moment:not(:has(.moment-img)) { background: #fbf3d5; }
+.momente-feed .moment:not(:has(.moment-img)) .moment-text { font-family: var(--font-amatic); font-size: 2rem; line-height: 1.15; font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) { .moment, .moment-img img { transition: none !important; } }
+
+/* Moment, zu dem von der Startseite gesprungen wurde, kurz hervorheben */
+.momente-feed .moment.moment-flash { box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 55%, transparent), 0 22px 40px -12px rgb(60 40 20 / .38); }
+
+/* Momente-Seite: nur die eigene Zeitleiste, keine normale Scrollbar */
+html:has(#momente-scrubber:not([hidden])) { scrollbar-width: none; }
+html:has(#momente-scrubber:not([hidden]))::-webkit-scrollbar { display: none; }
+
+/* Startseite: die neuesten Momente als kleine Polaroids */
+.momente-teaser:not(:has(.moment-tile)) { display: none; }
+.moment-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1.25rem; padding: .5rem; }
+@media (min-width: 1024px) { .moment-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; } }
+.moment-tile {
+  --r: -2deg; position: relative; display: flex; flex-direction: column; padding: .55rem .55rem .7rem;
+  background: #fffdf8; border-radius: 3px; transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r));
+  box-shadow: 0 1px 2px rgb(60 40 20 / .12), 0 8px 18px -6px rgb(60 40 20 / .3);
+  transition: transform .45s cubic-bezier(.2,.8,.2,1.2), box-shadow .35s;
+}
+.moment-tile:nth-child(2) { --r: 1.6deg; }
+.moment-tile:nth-child(3) { --r: -.8deg; }
+.moment-tile:nth-child(4) { --r: 2.3deg; }
+.moment-tile:hover { z-index: 5; transform: translate(0, 0) rotate(0) scale(1.05); text-decoration: none !important; box-shadow: 0 2px 4px rgb(60 40 20 / .12), 0 18px 32px -10px rgb(60 40 20 / .4); }
+.moment-tile img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.moment-tile-text {
+  order: 3; margin-top: .15rem; font-size: .85rem; line-height: 1.3; color: var(--foreground);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.moment-tile-count { position: absolute; top: 1rem; right: 1rem; padding: .05rem .5rem; border-radius: 9999px; background: rgb(0 0 0 / .55); color: #fff; font-size: .8rem; }
+.moment-tile time { order: 2; margin-top: .45rem; font-family: var(--font-amatic); font-weight: 700; font-size: 1.2rem; color: var(--muted-foreground); }
+.moment-tile:not(:has(img)) { background: #fbf3d5; aspect-ratio: 1; }
+.moment-tile:not(:has(img)) .moment-tile-text { font-family: var(--font-amatic); font-size: 1.6rem; font-weight: 700; -webkit-line-clamp: 6; }
+
+/* Zeitleiste rechts */
+.scrubber {
+  position: fixed; z-index: 30; right: 0; top: 6rem; bottom: 1.5rem; width: 3.25rem;
+  touch-action: none; user-select: none; cursor: grab; opacity: .35; transition: opacity .3s;
+}
+.scrubber.active { opacity: 1; }
+.scrubber.dragging { cursor: grabbing; }
+.scrubber-track { position: absolute; top: 0; bottom: 0; right: 1rem; width: 2px; background: color-mix(in srgb, var(--foreground) 15%, transparent); }
+.scrubber-year { position: absolute; right: .6rem; transform: translateY(-50%); font-size: .7rem; font-weight: 600; color: var(--muted-foreground); background: var(--background); padding: 0 .15rem; white-space: nowrap; }
+.scrubber-month { position: absolute; right: -2px; width: 6px; height: 6px; border-radius: 9999px; transform: translateY(-50%); background: color-mix(in srgb, var(--foreground) 30%, transparent); }
+.scrubber-thumb { position: absolute; right: .55rem; width: 1.1rem; height: 2.25rem; transform: translateY(-50%); border-radius: 9999px; background: var(--primary); box-shadow: 0 2px 6px rgb(0 0 0 / .25); }
+.scrubber-bubble {
+  position: absolute; right: 1.75rem; top: 50%; transform: translateY(-50%); white-space: nowrap;
+  padding: .3rem .7rem; border-radius: 9999px; background: var(--foreground); color: var(--background);
+  font-size: .85rem; opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+.scrubber.active .scrubber-bubble { opacity: 1; }
+@media (min-width: 768px) { .scrubber { right: .75rem; } }
+
+.lightbox-nav { position: fixed; top: 50%; transform: translateY(-50%); border-radius: 9999px; background: rgb(0 0 0 / .45); color: #fff; padding: .6rem; z-index: 61; }
+.lightbox-nav:hover { background: rgb(0 0 0 / .7); }
+.lightbox-prev { left: .75rem; }
+.lightbox-next { right: .75rem; }
+.lightbox-count { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); font-size: .85rem; padding: .15rem .6rem; border-radius: 9999px; background: rgb(0 0 0 / .45); color: #fff; }
