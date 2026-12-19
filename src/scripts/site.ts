@@ -198,3 +198,18 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     tile.style.setProperty('--y', `${rand(-5, 5).toFixed(1)}px`);
   });
 }
+
+// ── Logo (Schnecke) dreht sich beim Scrollen: runter = im Uhrzeigersinn, hoch = zurück ──
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const logos = document.querySelectorAll<HTMLElement>('.logo-spin');
+  if (logos.length) {
+    let queued = false;
+    const spin = () => {
+      queued = false;
+      const deg = (scrollY * 0.3) % 360;
+      for (const l of logos) l.style.transform = `rotate(${deg}deg)`;
+    };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(spin); } }, { passive: true });
+    spin();
+  }
+}

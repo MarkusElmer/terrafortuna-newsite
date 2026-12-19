@@ -46,7 +46,6 @@ const dreamsTranslations = {
         status: "Vision",
       },
     ],
-    supportButton: "Unterstützen Sie unsere Träume",
     detailsButton: "Details ansehen",
     statusLabels: {
       "Umgesetzt": "Umgesetzt",
@@ -96,7 +95,6 @@ const dreamsTranslations = {
         status: "Visione",
       },
     ],
-    supportButton: "Sostieni i nostri sogni",
     detailsButton: "Vedi dettagli",
     statusLabels: {
       "Umgesetzt": "Realizzato",
@@ -122,11 +120,6 @@ export function DreamBubbles() {
           ))}
         </div>
 
-        <div className="mt-16 text-center">
-          <Button size="lg">
-            {t.supportButton}
-          </Button>
-        </div>
       </div>
     </section>
   )

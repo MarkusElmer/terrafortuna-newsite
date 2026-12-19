@@ -47,7 +47,7 @@ export function Header() {
           <div className="flex-shrink-0">
             <Link href="/" className="flex items-center">
               <span className="relative block h-12 w-12">
-                <Img src="/images/logo.png" alt="Terra Fortuna Logo" width={48} height={48} priority sizes="48px" className="h-12 w-auto" />
+                <Img src="/images/logo.png" alt="Terra Fortuna Logo" width={48} height={48} priority sizes="48px" className="h-12 w-auto logo-spin" />
               </span>
               <span className="ml-3 text-3xl font-amatic font-bold">Terra Fortuna</span>
             </Link>

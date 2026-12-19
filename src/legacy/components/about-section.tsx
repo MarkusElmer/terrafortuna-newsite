@@ -50,9 +50,9 @@ export function AboutSection() {
     <section id="about" className="py-20 bg-background">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          {/* Logo anstelle der Überschrift - jetzt größer - mit Rotation beim Hover */}
+          {/* Logo anstelle der Überschrift, dreht sich beim Hover einmal (langsam) */}
           <div className="mb-6">
-            <div className="transition-transform duration-500 hover:rotate-360 inline-block h-[300px] w-[300px] relative">
+            <div className="transition-transform duration-[1600ms] ease-in-out hover:rotate-360 inline-block h-[300px] w-[300px] relative">
               <LoadingImage src="/images/logo.png" alt={t.logoAlt} fill className="mx-auto object-contain" />
             </div>
           </div>

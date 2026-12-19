@@ -336,3 +336,6 @@ html:has(#momente-scrubber:not([hidden]))::-webkit-scrollbar { display: none; }
 .lightbox-prev { left: .75rem; }
 .lightbox-next { right: .75rem; }
 .lightbox-count { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); font-size: .85rem; padding: .15rem .6rem; border-radius: 9999px; background: rgb(0 0 0 / .45); color: #fff; }
+
+/* Logo dreht sich beim Scrollen (Winkel setzt site.ts) */
+.logo-spin { transform-origin: 50% 50%; will-change: transform; }
