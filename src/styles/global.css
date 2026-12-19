@@ -228,6 +228,10 @@ picture img { background-repeat: no-repeat; }
 .moment-month {
   position: sticky; top: 5rem; z-index: 20; margin: 2.5rem -1rem 1.25rem; padding: .25rem 1rem;
   font-size: 2.75rem; background: var(--background);
+  /* Deckende Fläche nach oben (hinter dem halbtransparenten Header) und über die ganze Breite:
+     was hinter dem Label verschwindet, ist nicht mehr zu sehen */
+  box-shadow: 0 0 0 100vmax var(--background);
+  clip-path: inset(-5rem -100vmax 0 -100vmax);
 }
 .moment-body time { font-family: var(--font-amatic); font-weight: 700; font-size: 1.45rem; color: var(--muted-foreground); }
 .moment-text { margin-top: .2rem; white-space: pre-line; overflow-wrap: anywhere; font-size: 1.05rem; color: var(--foreground); }
