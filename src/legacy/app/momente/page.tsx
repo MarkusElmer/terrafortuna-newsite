@@ -3,14 +3,14 @@ import { useLanguage } from "@/contexts/LanguageContext"
 const translations = {
   de: {
     title: "Momente",
-    description: "Kleine Augenblicke aus unserem Alltag im Centovalli – direkt vom Hof geteilt, die neuesten zuoberst.",
+    description: "Augenblicke aus unserem Alltag im Centovalli",
     empty: "Noch keine Momente – bald geht's los.",
     loading: "Weitere Momente werden geladen …",
     timeline: "Zeitleiste",
   },
   it: {
     title: "Momenti",
-    description: "Piccoli attimi della nostra vita quotidiana nelle Centovalli – condivisi direttamente dalla fattoria, i più recenti in alto.",
+    description: "Attimi della nostra vita quotidiana nelle Centovalli",
     empty: "Ancora nessun momento – presto si parte.",
     loading: "Caricamento di altri momenti …",
     timeline: "Linea del tempo",
