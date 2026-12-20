@@ -189,9 +189,14 @@ function renderPhotos() {
     const fig = document.createElement('figure');
     const img = Object.assign(document.createElement('img'), { src: URL.createObjectURL(f), alt: '' });
     const rm = Object.assign(document.createElement('button'), { type: 'button', textContent: '✕', ariaLabel: 'Foto entfernen' });
-    rm.addEventListener('click', () => {
+    rm.addEventListener('click', async () => {
       photos.splice(i, 1);
       renderPhotos();
+      // Alle geteilten Fotos entfernt: das Geteilte verwerfen, damit es nicht wieder auftaucht
+      if (!photos.length && currentShared) {
+        await del('shared', currentShared.id);
+        currentShared = null;
+      }
     });
     fig.append(img, rm);
     return fig;
@@ -199,17 +204,16 @@ function renderPhotos() {
   pickLabel.textContent = photos.length ? '＋ weitere Fotos' : '📷 Fotos wählen';
 }
 
+/** Zuletzt Geteiltes übernehmen (es gibt höchstens eins; ältere Reste werden verworfen) */
 async function loadNextShared() {
-  const shared = (await getAll<SharedItem>('shared')).sort((a, b) => a.id.localeCompare(b.id));
-  const info = $('queue-info');
+  const shared = (await getAll<SharedItem>('shared')).sort((a, b) => b.id.localeCompare(a.id));
+  for (const old of shared.slice(1)) await del('shared', old.id);
   currentShared = shared[0] ?? null;
   if (currentShared) {
     photos = [...(currentShared.files ?? [])].slice(0, MAX_PHOTOS);
     if (currentShared.text && !text.value) text.value = currentShared.text;
     renderPhotos();
   }
-  info.hidden = shared.length < 2;
-  info.textContent = `Geteilt: noch ${shared.length - 1} weitere Momente danach`;
 }
 
 function newId(): string {

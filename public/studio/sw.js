@@ -3,7 +3,7 @@
 //    legt sie in IndexedDB ab und öffnet die Erfassungsseite.
 // 2. Hält die Studio-Seite offline verfügbar (Netz zuerst, sonst Cache).
 
-const CACHE = 'tf-studio-v2';
+const CACHE = 'tf-studio-v3';
 const DB = 'tf-studio';
 
 function idb() {
@@ -19,11 +19,14 @@ function idb() {
   });
 }
 
-async function storeShared(items) {
+/** Neues Teilen ersetzt, was vom letzten Teilen noch ungesendet herumliegt */
+async function storeShared(item) {
   const db = await idb();
   await new Promise((resolve, reject) => {
     const tx = db.transaction('shared', 'readwrite');
-    for (const it of items) tx.objectStore('shared').put(it);
+    const store = tx.objectStore('shared');
+    store.clear();
+    store.put(item);
     tx.oncomplete = resolve;
     tx.onerror = () => reject(tx.error);
   });
@@ -36,7 +39,7 @@ async function handleShare(request) {
     const files = form.getAll('media').filter((f) => f && typeof f !== 'string' && f.size > 0);
     const text = [form.get('title'), form.get('text')].filter((x) => typeof x === 'string' && x.trim()).join('\n');
     // Alles, was zusammen geteilt wird, wird ein Moment (ein Text, mehrere Fotos)
-    await storeShared([{ id: String(Date.now()), files, text }]);
+    await storeShared({ id: String(Date.now()), files, text });
   } catch (e) {
     // Trotzdem zur Seite weiterleiten, dort sieht man, dass nichts angekommen ist
   }
