@@ -47,10 +47,34 @@ async function toBlob(c: HTMLCanvasElement, type: string, q: number): Promise<Bl
 
 const webpOk = document.createElement('canvas').toDataURL('image/webp').startsWith('data:image/webp');
 
+/** Foto einlesen: zuerst createImageBitmap, sonst über ein <img> (manche Formate kann nur dieser Weg) */
+async function decode(file: File): Promise<{ src: CanvasImageSource; w: number; h: number }> {
+  const what = `«${file.name || 'Foto'}» (${file.type || 'unbekanntes Format'}, ${(file.size / 1048576).toFixed(1)} MB)`;
+  if (!file.size) throw new Error(`${what} ist leer. Liegt es nur in der Cloud? Foto zuerst aufs Telefon laden und nochmals teilen.`);
+  try {
+    const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    return { src: bmp, w: bmp.width, h: bmp.height };
+  } catch (e1) {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      if (!img.naturalWidth) throw e1;
+      return { src: img, w: img.naturalWidth, h: img.naturalHeight };
+    } catch {
+      const heic = /hei[cf]/i.test(file.type) || /\.hei[cf]$/i.test(file.name);
+      throw new Error(heic
+        ? `${what} ist im HEIC-Format, das der Browser nicht lesen kann. In der Kamera-App das Format auf JPEG/«kompatibel» stellen, oder das Foto vorher als JPEG speichern.`
+        : `${what} kann der Browser nicht lesen. Foto mit ✕ entfernen und ein anderes wählen.`);
+    } finally {
+      setTimeout(() => URL.revokeObjectURL(url), 0);
+    }
+  }
+}
+
 async function prepare(file: File): Promise<Prepared> {
-  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
-  const w0 = bmp.width;
-  const h0 = bmp.height;
+  const { src: bmp, w: w0, h: h0 } = await decode(file);
   let widths = WIDTHS.filter((w) => w <= w0);
   if (!widths.length) widths = [w0 >= 480 ? 480 : 320];
   widths.sort((a, b) => b - a);
@@ -88,7 +112,7 @@ async function prepare(file: File): Promise<Prepared> {
   p.height = Math.max(1, Math.round((h0 * 16) / w0));
   p.getContext('2d')!.drawImage(src, 0, 0, p.width, p.height);
   const ph = p.toDataURL(type, 0.4);
-  bmp.close();
+  if ("close" in bmp) (bmp as ImageBitmap).close();
   return { w: w0, h: h0, ph, files: files.sort((a, b) => a.width - b.width) };
 }
 
