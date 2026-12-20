@@ -1,0 +1,11 @@
+---
+// Fehlerseite für unbekannte Adressen; nginx zeigt sie per error_page 404 /404.html
+import Layout from '../layouts/Layout.astro';
+import { renderPage } from '../lib/render';
+import { NotFound } from '../legacy/not-found';
+
+const body = renderPage(NotFound, 'de', '/404'); // kein Menüpunkt aktiv
+---
+<Layout lang="de" route="/" title="Seite nicht gefunden | Terra Fortuna" noindex>
+  <Fragment set:html={body} />
+</Layout>

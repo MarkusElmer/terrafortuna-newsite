@@ -339,3 +339,9 @@ html:has(#momente-scrubber:not([hidden]))::-webkit-scrollbar { display: none; }
 
 /* Logo dreht sich beim Scrollen (Winkel setzt site.ts) */
 .logo-spin { transform-origin: 50% 50%; will-change: transform; }
+
+/* 404: die Schnecke wackelt gemütlich hin und her */
+@media (prefers-reduced-motion: no-preference) {
+  .snail-404 { animation: snail-404 4s ease-in-out infinite; transform-origin: 50% 60%; }
+}
+@keyframes snail-404 { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
